@@ -1,0 +1,10 @@
+[openerp]
+server: 127.0.0.1
+port: 8069
+dbname: Database
+user: etl
+pwd: passw0rd
+
+[mexal]
+mm_file: c:\Passepartout\ZC.txt
+

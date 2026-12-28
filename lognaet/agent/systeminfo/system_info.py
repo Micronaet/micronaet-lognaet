@@ -33,18 +33,18 @@ DATETIME_FORMAT = '%Y-%m-%d %H:%M:%S'
 # -----------------------------------------------------------------------------
 # Utility:
 # -----------------------------------------------------------------------------
-def get_size(bytes, suffix='B'):
+def get_size(value, suffix='B'):
     """ Scale bytes to its proper format
         e.g:
             1253656 => '1.20MB'
             1253656678 => '1.17GB'
     """
-    factor = 1024
-    for unit in ['', 'K', 'M', 'G', 'T', 'P']:
-        if bytes < factor:
-            return '{}{}{}'.format(
-                bytes, unit, suffix)
-        bytes /= factor
+    factor = 1024.0
+    value = float(value)
+    for unit in ['', 'K', 'M', 'G', 'T', 'P', 'E']:
+        if value < factor:
+            return '{:.2f} {}{}'.format(value, unit, suffix)
+        value /= factor
 
 
 # -----------------------------------------------------------------------------
@@ -76,6 +76,12 @@ setup = [
         [],
         [
             'avail_phymem',
+            'avail_virtmem',
+            'cached_phymem',
+            'phymem_buffers',
+            'total_virtmem',
+            'used_phymem',
+            'used_virtmem',
         ],
     ),
     (
@@ -130,16 +136,18 @@ for name, library, excluded, byte_value, byte_function in setup:
             # -----------------------------------------------------------------
             elif method in byte_value:
                 value = eval(command)
-                data[name]['info'][method] = '%s - %s' % (
-                    get_size(value),
-                    value,
-                )
+                data[name]['info'][method] = get_size(value)
+                # data[name]['info'][method] = '%s - %s' % (
+                #    get_size(value),
+                #    value,
+                # )
             elif method in byte_function:
                 value = eval('%s()' % command)
-                data[name]['info'][method] = '%s - %s' % (
-                    get_size(value),
-                    value,
-                )
+                data[name]['info'][method] = get_size(value)
+                # data[name]['info'][method] = '%s - %sB' % (
+                #    get_size(value),
+                #    value,
+                # )
             elif command_type == tuple:
                 data[name]['info'][method] = eval(command)
             else:   # Function
@@ -169,7 +177,7 @@ for name, library, excluded, byte_value, byte_function in setup:
                             get_size(usage.total),
                             get_size(usage.used),
                             get_size(usage.free),
-                            get_size(usage.percent),
+                            usage.percent,
                             )
         except:
             data[name]['error'][method] = sys.exc_info()
