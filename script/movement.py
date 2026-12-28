@@ -6,13 +6,14 @@ import ConfigParser
 import xmlrpclib
 from datetime import datetime
 
-# -----------------------------------------------------------------------------
+# ----------------------------------------------------------------------------------------------------------------------
 #                                Parameters
-# -----------------------------------------------------------------------------
+# ----------------------------------------------------------------------------------------------------------------------
 # Config file:
 cfg_file = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
-    "openerp.cfg", )
+    "openerp.cfg",
+)
     
 config = ConfigParser.ConfigParser()
 config.read([cfg_file])
@@ -25,14 +26,12 @@ user = config.get('openerp', 'user')
 pwd = config.get('openerp', 'pwd')
 mm_file = config.get('mexal', 'mm_file')
 
-# -----------------------------------------------------------------------------
-# XMLRPC connection for autentication (UID) and proxy 
-# -----------------------------------------------------------------------------
-sock = xmlrpclib.ServerProxy(
-    'http://%s:%s/xmlrpc/common' % (server, port), allow_none=True)
+# ----------------------------------------------------------------------------------------------------------------------
+# XMLRPC connection for authentication (UID) and proxy
+# ----------------------------------------------------------------------------------------------------------------------
+sock = xmlrpclib.ServerProxy('http://%s:%s/xmlrpc/common' % (server, port), allow_none=True)
 uid = sock.login(dbname, user, pwd)
-sock = xmlrpclib.ServerProxy(
-    'http://%s:%s/xmlrpc/object' % (server, port), allow_none=True)
+sock = xmlrpclib.ServerProxy('http://%s:%s/xmlrpc/object' % (server, port), allow_none=True)
 
 f = open(mm_file, 'r')
 for row in f: # loop on all rows
