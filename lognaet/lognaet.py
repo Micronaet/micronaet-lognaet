@@ -45,6 +45,7 @@ class LognaetMovement(orm.Model):
     '''    
     _name = 'lognaet.movement'
     _description = 'Log movement'
+    _order = 'id desc'
     
     _columns = {
         'name': fields.char('Reference', size=50),
@@ -79,7 +80,8 @@ class LognaetOrder(orm.Model):
     '''
     _name = 'lognaet.order'
     _description = 'Log order'
-    
+    _order = 'id desc'
+
     _columns = {
         'name': fields.char('Reference', size=100),
 
