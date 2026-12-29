@@ -55,10 +55,11 @@ for row in f: # loop on all rows
             'article': row[:16].strip(), # ID article
             'lot': row[11:16].strip(), # Lot
             'code': row[67:75].strip(), # Partner code
-            'date': "%s-%s-%s" % (# Date
+            'date': "%s-%s-%s" % ( # Date
                 row[79:83], 
                 row[83:85], 
-                row[85:87], ),
+                row[85:87],
+            ),
             'year': row[75:79].strip(), # Year
             'previous': row[18:38].strip(), # Previous
             'current': row[38:58].strip(), # Current

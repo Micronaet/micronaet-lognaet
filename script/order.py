@@ -47,10 +47,10 @@ sock.execute(
         'hostname': platform.node(), # computer name
         'username': getpass.getuser(), # user name
         
-        #'user': # TODO ???
+        # 'user': # TODO Extract from Mexal?
         'type': sys.argv[1], # type
         'start': sys.argv[4], # start time
         'end': sys.argv[5], # end time
-        #'date': sys.argv[2], # account date  TODO format
+        # 'date': sys.argv[2], # account date  TODO split current format 20261231
         'total': int(sys.argv[3]), # number of row
         })

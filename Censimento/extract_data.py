@@ -2,7 +2,7 @@
 ###############################################################################
 #
 # OpenERP, Open Source Management Solution
-# Copyright (C) 2001-2015 Micronaet S.r.l. (<http://www.micronaet.it>)
+# Copyright (C) 2001-2015 Micronaet S.r.l. (<https://micronaet.com>)
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as
