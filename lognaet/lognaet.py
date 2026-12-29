@@ -41,33 +41,33 @@ from openerp.tools import (DEFAULT_SERVER_DATE_FORMAT,
 _logger = logging.getLogger(__name__)
 
 class LognaetMovement(orm.Model):
-    ''' Default object for manage movement modifications
-    '''    
+    """ Default object for manage movement modifications
+    """
     _name = 'lognaet.movement'
     _description = 'Log movement'
     _order = 'id desc'
     
     _columns = {
-        'name': fields.char('Reference', size=50),
+        'name': fields.char('Riferimento', size=50),
         'cause': fields.selection([
-            ('1', 'Delete'),
-            ('2', 'Variation (Q)'),
-            ('3', 'Variation (Price)'),
-            ('4', 'Variation (Discount)'),
-            ('5', 'Add'),
-            ], 'Cause'),
-        'hostname': fields.char('Hostname', size=30),
-        'username': fields.char('Username', size=30),
-        'document': fields.char('Type of doc.', size=15), # TODO selection!!
+            ('1', 'Cancellazione'),
+            ('2', 'Variazione (Q)'),
+            ('3', 'Variazione (Prezzo)'),
+            ('4', 'Variazione (Sconto)'),
+            ('5', 'Aggiunta'),
+            ], 'Operazione'),
+        'hostname': fields.char('PC', size=30),
+        'username': fields.char('Utente', size=30),
+        'document': fields.char('Documento', size=15), # TODO selection!!
         #'series': fields.char('Series', size=2),
         #'number': fields.char('Number', size=15),
-        'article': fields.char('Article', size=20),
-        'lot': fields.char('Lot', size=18),
-        'code': fields.char('Partner code', size=10),
-        'date': fields.date('Date'),
-        'year': fields.char('Year', size=4),
-        'previous': fields.char('Previous', size=15),
-        'current': fields.char('Current', size=15),
+        'article': fields.char('Prodotto', size=20),
+        'lot': fields.char('Lotto', size=18),
+        'code': fields.char('Codice Partner', size=10),
+        'date': fields.date('Data'),
+        'year': fields.char('Anno', size=4),
+        'previous': fields.char('Precedente', size=15),
+        'current': fields.char('CAttuale', size=15),
         'timestamp': fields.datetime('Timestamp'),
         }
         
@@ -76,27 +76,27 @@ class LognaetMovement(orm.Model):
         }    
     
 class LognaetOrder(orm.Model):
-    ''' Default object for manage order statistics
-    '''
+    """ Default object for manage order statistics
+    """
     _name = 'lognaet.order'
     _description = 'Log order'
     _order = 'id desc'
 
     _columns = {
-        'name': fields.char('Reference', size=100),
+        'name': fields.char('Riferimento', size=100),
 
-        'hostname': fields.char('Hostname', size=30),
-        'username': fields.char('Username', size=30),
+        'hostname': fields.char('PC', size=30),
+        'username': fields.char('Utente', size=30),
 
-        'user': fields.char('Mexal user', size=30),
+        'user': fields.char('Login Mexal', size=30),
         'type': fields.selection([
-            ('ModOC', 'Modify'),
-            ('InsOC', 'Insert'), 
+            ('ModOC', 'Modifica'),
+            ('InsOC', 'Inserimento'),
             ], 'Type'),
-        'start': fields.char('Start time', size=10),
-        'end': fields.char('End time', size=10),
-        'date': fields.date('Date'),
-        'total': fields.integer('Total row'),
+        'start': fields.char('Inizio', size=10),
+        'end': fields.char('Fime', size=10),
+        'date': fields.date('Data'),
+        'total': fields.integer('# Righe'),
 
         'timestamp': fields.datetime('Timestamp'),
         }
