@@ -7,7 +7,7 @@
         <field name="name">lognaet.movement.search</field>
         <field name="model">lognaet.movement</field>
         <field name="arch" type="xml">
-            <search string="Accessory pricelist">
+            <search string="Stock movement" >
                 <field name="name"/>
                 <field name="hostname"/>
                 <field name="username"/>
@@ -68,7 +68,7 @@
         <field name="name">lognaet.movement.tree</field>
         <field name="model">lognaet.movement</field>
         <field name="arch" type="xml">
-            <tree string="Movement" version="7.0">
+            <tree string="Movement" colors="blue: cause in ('2', '3', '4'); green: cause == '5'; red: cause == '1'">
                 <field name="name"/>
                 <field name="date"/>
                 <field name="hostname"/>
