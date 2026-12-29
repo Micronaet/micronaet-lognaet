@@ -67,7 +67,7 @@ class LognaetMovement(orm.Model):
         'date': fields.date('Data'),
         'year': fields.char('Anno', size=4),
         'previous': fields.char('Precedente', size=15),
-        'current': fields.char('CAttuale', size=15),
+        'current': fields.char('Attuale', size=15),
         'timestamp': fields.datetime('Timestamp'),
         }
         

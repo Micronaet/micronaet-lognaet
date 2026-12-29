@@ -23,9 +23,9 @@
                 <!--<field name="supplier_id" filter_domain="[('supplier_id','ilike',self)]"/>-->
 
                 <group expand="1" string="Group By...">
-                    <filter string="Cause" domain="[]" context="{'group_by':'cause'}"/>
-                    <filter string="Document" domain="[]" context="{'group_by':'document'}"/>
-                    <filter string="Date" domain="[]" context="{'group_by':'date'}"/>
+                    <filter string="Operazione" domain="[]" context="{'group_by':'cause'}"/>
+                    <filter string="Documento" domain="[]" context="{'group_by':'document'}"/>
+                    <filter string="Data" domain="[]" context="{'group_by':'date'}"/>
                     <filter string="Timestamp" domain="[]" context="{'group_by':'timestamp'}"/>
                 </group>
             </search>
@@ -184,11 +184,11 @@
 
     <!--Menuitem-->
     <menuitem name="Lognaet" id="menu_lognaet_root" sequence="5" groups="lognaet.group_lognaet_supervisor"/>
-        <menuitem name="Accounting" parent="menu_lognaet_root" id="menu_lognaet_accounting" sequence="10"/>
-            <menuitem name="Movement" parent="menu_lognaet_accounting" 
+        <menuitem name="Gestionale" parent="menu_lognaet_root" id="menu_lognaet_accounting" sequence="10"/>
+            <menuitem name="Movimenti di mag." parent="menu_lognaet_accounting"
                 id="menu_lognaet_movement" sequence="10" 
                 action="action_lognaet_movement"/>
-            <menuitem name="Order" parent="menu_lognaet_accounting" 
+            <menuitem name="Stat. Ordini" parent="menu_lognaet_accounting"
                 id="menu_lognaet_order" sequence="20" 
                 action="action_lognaet_order"/>
     </data>
