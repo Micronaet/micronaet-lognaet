@@ -72,7 +72,7 @@ class LognaetMovement(orm.Model):
         }
         
     _defaults = {
-        'timestamp': datetime.now().strftime(DEFAULT_SERVER_DATETIME_FORMAT),
+        'timestamp': lambda *a: datetime.now().strftime(DEFAULT_SERVER_DATETIME_FORMAT),
         }    
     
 class LognaetOrder(orm.Model):
@@ -102,5 +102,5 @@ class LognaetOrder(orm.Model):
         }
         
     _defaults = {
-        'timestamp': datetime.now().strftime(DEFAULT_SERVER_DATETIME_FORMAT),
+        'timestamp': lambda *a: datetime.now().strftime(DEFAULT_SERVER_DATETIME_FORMAT),
         }
